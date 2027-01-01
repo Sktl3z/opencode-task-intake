@@ -124,4 +124,6 @@ Task Intake is designed to prevent premature or unauthorized work:
 
 ## License
 
-No license has been specified in this repository yet.
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2027 Bahaa Alkhateeb.
