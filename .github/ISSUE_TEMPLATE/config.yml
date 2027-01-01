@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: OpenCode documentation
+    url: https://opencode.ai/docs/
+    about: General OpenCode skills, configuration, agents, models, and API documentation.
+  - name: Security vulnerability
+    url: https://github.com/Sktl3z/opencode-task-intake/security/advisories/new
+    about: Report security issues privately instead of opening a public bug.

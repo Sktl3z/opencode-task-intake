@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `task-intake/` package directory so cloned repositories preserve the correct skill ID.
+- `index.json` HTTP skill catalog for OpenCode.
+- Dependency-free `scripts/validate_skill.py` package validator.
+- GitHub Actions validation workflow.
+- `CONTRIBUTING.md`, `SECURITY.md`, issue templates, and pull-request template.
+- `.gitattributes` for consistent line endings.
+- MIT license in both the repository root and standalone skill directory.
+- README instructions for manual and HTTP catalog installation.
+
+### Changed
+
+- Moved `SKILL.md`, `references/`, and `templates/` under `task-intake/` for correct distribution layout.
+
 ## v1.0.0 — Initial public release
 
 Initial public release of the Task Intake skill for OpenCode.

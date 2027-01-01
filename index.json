@@ -1,0 +1,18 @@
+{
+  "skills": [
+    {
+      "name": "task-intake",
+      "version": "1.3.0",
+      "files": [
+        "SKILL.md",
+        "LICENSE",
+        "references/playbooks.md",
+        "references/question-bank.md",
+        "references/routing-matrix.md",
+        "templates/intake-record.md",
+        "templates/question-prompt.md",
+        "templates/setup-summary.md"
+      ]
+    }
+  ]
+}

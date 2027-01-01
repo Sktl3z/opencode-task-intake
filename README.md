@@ -1,5 +1,9 @@
 # Task Intake for OpenCode
 
+[![Validate skill](https://github.com/Sktl3z/opencode-task-intake/actions/workflows/validate.yml/badge.svg)](https://github.com/Sktl3z/opencode-task-intake/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/Sktl3z/opencode-task-intake)](https://github.com/Sktl3z/opencode-task-intake/releases)
+
 **Task Intake** is an [OpenCode](https://opencode.ai/) skill that clarifies a task before the agent answers, plans, edits, or runs risky commands. It asks only decision-changing questions, then recommends the model, agent, subagents, skills, tools, approval level, and verification steps.
 
 ## Why use it?
@@ -27,38 +31,53 @@ Agents often jump to a solution before knowing the deliverable, scope, risk tole
 - Multi-turn intake ledger and approval tracking.
 - End-to-end playbooks for common task types.
 - Fallback numbered questions when the structured question tool is unavailable.
+- An `index.json` catalog for HTTP-based OpenCode skill installation.
 
 ## Installation
 
-### Global installation
+### Option 1: Copy the skill directory
 
-Copy the `task-intake` directory into your OpenCode global skills directory:
+Clone the repository:
 
-```text
-~/.config/opencode/skills/task-intake
+```powershell
+git clone https://github.com/Sktl3z/opencode-task-intake.git
 ```
 
-On Windows:
+Copy the `task-intake` folder into your global OpenCode skills directory:
 
-```text
-%USERPROFILE%\.config\opencode\skills\task-intake
+```powershell
+Copy-Item -Recurse `
+  .\opencode-task-intake\task-intake `
+  "$HOME\.config\opencode\skills\"
 ```
 
-The final path should contain `SKILL.md`:
+The final path must be:
 
 ```text
-~/.config/opencode/skills/task-intake/SKILL.md
+%USERPROFILE%\.config\opencode\skills\task-intake\SKILL.md
 ```
 
-### Project installation
-
-For a single project, copy it to:
+For a project-specific install, copy the folder to:
 
 ```text
-.opencode/skills/task-intake
+<your-project>\.opencode\skills\task-intake\
 ```
 
-OpenCode discovers skills automatically. A server restart is normally not required.
+### Option 2: Use the HTTP skill catalog
+
+OpenCode can load skills from an HTTP catalog. Add this URL to the `skills` array in `~/.config/opencode/opencode.json` or `opencode.jsonc`:
+
+```json
+{
+  "skills": [
+    "https://raw.githubusercontent.com/Sktl3z/opencode-task-intake/main/"
+  ]
+}
+```
+
+The catalog is defined by [`index.json`](./index.json). OpenCode downloads the files listed for the `task-intake` skill.
+
+OpenCode normally discovers new skills and config changes without a server restart.
 
 ## Usage
 
@@ -82,48 +101,50 @@ Ask me clarifying questions and choose the best agent and tools before writing c
 
 ## Repository structure
 
+The publishable OpenCode skill is the [`task-intake/`](./task-intake) directory:
+
 ```text
-task-intake/
-├── SKILL.md
-├── references/
-│   ├── playbooks.md
-│   ├── question-bank.md
-│   └── routing-matrix.md
-└── templates/
-    ├── intake-record.md
-    ├── question-prompt.md
-    └── setup-summary.md
+opencode-task-intake/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/validate.yml
+├── scripts/
+│   └── validate_skill.py
+├── task-intake/
+│   ├── SKILL.md
+│   ├── LICENSE
+│   ├── references/
+│   │   ├── playbooks.md
+│   │   ├── question-bank.md
+│   │   └── routing-matrix.md
+│   └── templates/
+│       ├── intake-record.md
+│       ├── question-prompt.md
+│       └── setup-summary.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+└── index.json
 ```
 
-## How it works
+## Validation
 
-The main `SKILL.md` contains the always-needed workflow. Detailed material is loaded only when relevant:
+Run the dependency-free package validator:
 
-- `references/question-bank.md` — questions by task type.
-- `references/routing-matrix.md` — model, agent, tool, risk, and verification routing.
-- `references/playbooks.md` — complete examples from request to recommended setup.
-- `templates/setup-summary.md` — setup and final-delivery format.
-- `templates/question-prompt.md` — fallback question format.
-- `templates/intake-record.md` — multi-turn facts, decisions, and approvals.
+```sh
+python scripts/validate_skill.py
+```
 
-## Safety model
+It checks frontmatter, catalog completeness, referenced files, licenses, and accidental machine-specific paths.
 
-Task Intake is designed to prevent premature or unauthorized work:
+## Contributing
 
-- It does not produce the final answer or make changes before the intake gate is satisfied or explicitly skipped.
-- Read-only inspection is allowed before questions when it avoids asking for discoverable facts.
-- Risky actions require explicit approval.
-- Approvals are scoped to the action and target.
-- Secrets, tokens, passwords, and private URLs should be redacted from reports.
-
-## Requirements
-
-- OpenCode with skill discovery enabled.
-- The structured `question` tool is recommended but not required; the skill includes a numbered fallback.
-- Code Mode or authenticated OpenCode API access is needed only for automatic model/agent switching and live model/agent inspection.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Security issues should be reported privately as described in [SECURITY.md](./SECURITY.md).
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](./LICENSE).
 
 Copyright (c) 2027 Bahaa Alkhateeb.
